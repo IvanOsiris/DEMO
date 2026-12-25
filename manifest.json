@@ -1,0 +1,9 @@
+{
+  "name": "VoxBridge CX \u2014 Bilingual AI + Human Desk",
+  "short_name": "VoxBridge CX",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#10b981",
+  "description": "24/7 Bilingual AI Voice Demo & Spanish/English Zero-Hold Customer Care Console."
+}

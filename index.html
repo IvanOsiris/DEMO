@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>VoxBridge CX — Bilingual AI + Human Customer Care Desk</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-elev: #131a2a;
+      --bg-card: #182136;
+      --bg-soft: #1f2b46;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #283552;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --primary: #6366f1;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --primary: #4f46e5;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Top Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    [data-theme="light"] .topbar {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .badge-live {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Mode Switcher Tabs */
+    .nav-tabs {
+      max-width: 1140px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), #4338ca);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    }
+
+    .notif-pill {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Prospect Personalizer Bar */
+    .customizer-bar {
+      max-width: 1140px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .customizer-card {
+      background: var(--bg-elev);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .customizer-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .input-sm, .select-sm {
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      outline: none;
+      min-width: 140px;
+    }
+    .input-sm:focus, .select-sm:focus {
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeIn 0.24s ease;
+    }
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero & Two-Col Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.55rem, 3.5vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.22rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .feature-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .f-pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .f-pill strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 3px;
+    }
+    .f-pill span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Live Phone Simulator */
+    .phone-frame {
+      background: linear-gradient(180deg, #111827 0%, #0b0f19 100%);
+      color: #f8fafc;
+      border: 2px solid #2e3c5e;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    }
+
+    .phone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .caller-info small {
+      display: block;
+      color: #94a3b8;
+      font-size: 0.74rem;
+    }
+    .caller-info strong {
+      font-size: 0.98rem;
+    }
+
+    .call-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 38px;
+      margin: 8px 0 14px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 12px;
+      padding: 6px;
+    }
+
+    .bar {
+      width: 5px;
+      height: 8px;
+      border-radius: 99px;
+      background: #475569;
+      transition: height 0.12s ease, background 0.15s ease;
+    }
+    .waveform.speaking-ai .bar {
+      background: #10b981;
+      animation: pulseWave 0.65s infinite ease-in-out alternate;
+    }
+    .waveform.speaking-user .bar {
+      background: #818cf8;
+      animation: pulseWave 0.55s infinite ease-in-out alternate;
+    }
+    .bar:nth-child(2n) { animation-delay: 0.12s; }
+    .bar:nth-child(3n) { animation-delay: 0.24s; }
+    .bar:nth-child(4n) { animation-delay: 0.35s; }
+
+    @keyframes pulseWave {
+      0% { height: 7px; }
+      100% { height: 30px; }
+    }
+
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .scen-btn {
+      background: rgba(255,255,255,0.05);
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 9px 12px;
+      text-align: left;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .scen-btn:hover, .scen-btn.selected {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: #818cf8;
+    }
+
+    .transcript-box {
+      background: rgba(0,0,0,0.38);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      height: 225px;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      padding: 8px 11px;
+      border-radius: 11px;
+      max-width: 92%;
+      line-height: 1.4;
+    }
+    .msg-ai {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      align-self: flex-start;
+      color: #ecfdf5;
+    }
+    .msg-user {
+      background: rgba(99, 102, 241, 0.22);
+      border: 1px solid rgba(99, 102, 241, 0.38);
+      align-self: flex-end;
+      color: #eef2ff;
+    }
+    .msg-sys {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      align-self: center;
+      text-align: center;
+      font-size: 0.76rem;
+      width: 100%;
+    }
+    .msg small {
+      display: block;
+      font-size: 0.68rem;
+      opacity: 0.75;
+      margin-bottom: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .custom-reply-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .custom-reply-row input {
+      flex: 1;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.18s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #042f2e;
+    }
+    [data-theme="light"] .btn-accent {
+      color: #ffffff;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .w-full {
+      width: 100%;
+    }
+
+    /* ROI Calculator Section */
+    .section-gap {
+      margin-top: 22px;
+    }
+
+    .roi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 14px;
+    }
+    @media (max-width: 780px) {
+      .roi-grid { grid-template-columns: 1fr; }
+    }
+
+    .slider-group {
+      margin-bottom: 14px;
+    }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .roi-results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stat-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-box small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .stat-box strong {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .stat-highlight {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--accent-soft);
+    }
+    .stat-highlight strong {
+      color: var(--accent);
+    }
+
+    /* Pilot Offer Strip */
+    .pilot-strip {
+      margin-top: 20px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.14));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Bilingual Ops Console (Tab 2) */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .ops-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .ops-layout { grid-template-columns: 1fr; }
+    }
+
+    .ticket-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ticket-item:hover, .ticket-item.active {
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.18);
+    }
+
+    .t-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
+    }
+    .tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+    .tag-urgent { background: var(--danger-soft); color: var(--danger); }
+    .tag-pending { background: var(--warn-soft); color: var(--warn); }
+    .tag-resolved { background: var(--accent-soft); color: var(--accent); }
+
+    .trans-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    @media (max-width: 640px) {
+      .trans-split { grid-template-columns: 1fr; }
+    }
+
+    .lang-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.83rem;
+    }
+    .lang-box h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    textarea.out-box {
+      width: 100%;
+      min-height: 105px;
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: var(--font);
+      font-size: 0.84rem;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    /* Setup & Prompts (Tab 3) */
+    pre.code-block {
+      background: #090d16;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 290px;
+      overflow-y: auto;
+      margin: 10px 0 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      left: 18px;
+      max-width: 380px;
+      margin: 0 auto;
+      background: #10b981;
+      color: #042f2e;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+      text-align: center;
+      z-index: 999;
+      display: none;
+    }
+    .note-fine {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span id="brandTitle">VoxBridge CX</span>
+        <span class="badge-live">EN / ES Hybrid</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnMute" onclick="toggleAudio()" title="Activar o silenciar voz del navegador">🔊 Voz Activa</button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Cambiar tema claro/oscuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Prospect Customizer Bar -->
+  <div class="customizer-bar">
+    <div class="customizer-card">
+      <div class="customizer-inputs">
+        <strong>🎯 Personalizar Demo:</strong>
+        <input type="text" id="inpStore" class="input-sm" value="Lone Star Outfitters" placeholder="Nombre del negocio cliente" oninput="applyCustomization()" />
+        <select id="selNiche" class="select-sm" onchange="applyCustomization()">
+          <option value="ecommerce">US E-Commerce / Shopify</option>
+          <option value="hvac">US HVAC & Plumbing (Texas/FL)</option>
+          <option value="clinica_mx">Clínica / Negocio Local (México)</option>
+        </select>
+      </div>
+      <button class="icon-btn" onclick="copyProspectLink()">🔗 Copiar Link Personalizado</button>
+    </div>
+  </div>
+
+  <!-- Navigation Mode Tabs -->
+  <nav class="nav-tabs" aria-label="Modos de la plataforma">
+    <button class="tab-btn active" id="tab-pitch" onclick="switchTab('pitch')">
+      📞 1. Demo Cliente & Llamada Viva
+    </button>
+    <button class="tab-btn" id="tab-ops" onclick="switchTab('ops')">
+      🇪🇸 2. Consola Operativa (Pareja)
+      <span class="notif-pill" id="pendingCount">2</span>
+    </button>
+    <button class="tab-btn" id="tab-setup" onclick="switchTab('setup')">
+      ⚙️ 3. Prompts & Guía GitHub / Vapi
+    </button>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== VIEW 1: CLIENT PITCH & LIVE DEMO ==================== -->
+    <section class="view-panel active" id="view-pitch">
+      <div class="hero-grid">
+        <!-- Left Pitch Column -->
+        <div class="card">
+          <div class="eyebrow" id="heroEyebrow">24/7 BILINGUAL AI + DEDICATED HUMAN DESK</div>
+          <h1 id="heroHeadline">Zero Missed Calls for <span class="dyn-store" style="color:var(--accent)">Lone Star Outfitters</span> — In English & Spanish.</h1>
+          <p class="lead" id="heroLead">
+            Our hybrid Customer Care engine resolves Tier-1 order tracking, returns, and scheduling on the first ring. When an issue requires human judgment, our Zero-Hold Desk sends a verified resolution straight to your customer's phone within 30 minutes.
+          </p>
+
+          <div class="feature-pills">
+            <div class="f-pill">
+              <strong>⚡ Instant Pickup (EN/ES)</strong>
+              <span>Switches naturally between American English and Spanish mid-call.</span>
+            </div>
+            <div class="f-pill">
+              <strong>🛡️ Zero-Hold Escalation</strong>
+              <span>No awkward transfers or hallucinations; complex cases trigger human review.</span>
+            </div>
+            <div class="f-pill">
+              <strong>📲 Conditional Forwarding</strong>
+              <span>Keep your current phone number. We only catch busy, after-hours, or missed rings.</span>
+            </div>
+          </div>
+
+          <div class="pilot-strip">
+            <div>
+              <strong style="font-size:1.02rem; display:block;">🚀 14-Day Paid Pilot — Low-Risk Proof</strong>
+              <span style="font-size:0.83rem; color:var(--text-muted);">Full custom setup on your store policies + live bilingual desk backup.</span>
+            </div>
+            <button class="btn btn-accent" onclick="openPilotModal()">Launch 14-Day Pilot →</button>
+          </div>
+        </div>
+
+        <!-- Right Interactive Voice Call Simulator -->
+        <div class="phone-frame">
+          <div class="phone-header">
+            <div class="caller-info">
+              <small>LIVE INTERACTIVE VOICE DEMO</small>
+              <strong class="dyn-store">Lone Star Outfitters Care Line</strong>
+            </div>
+            <span class="call-timer" id="callTimer">READY</span>
+          </div>
+
+          <div class="waveform" id="waveform">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          </div>
+
+          <p style="font-size:0.75rem; color:#94a3b8; margin-bottom:7px;">Elige un escenario y toca <strong>Iniciar Llamada Demo</strong> (con audio real):</p>
+          <div class="scenario-list">
+            <button class="scen-btn selected" id="scen-1" onclick="selectScenario(1)">
+              <span>📦 1. WISMO / Tracking & Delivery (Tier-1 AI)</span>
+              <span>EN</span>
+            </button>
+            <button class="scen-btn" id="scen-2" onclick="selectScenario(2)">
+              <span>🌎 2. Cambio Inglés → Español a media llamada</span>
+              <span>EN/ES</span>
+            </button>
+            <button class="scen-btn" id="scen-3" onclick="selectScenario(3)">
+              <span>🔥 3. Cliente Molesto / Orden Dañada → Escala a Consola</span>
+              <span>HYBRID</span>
+            </button>
+          </div>
+
+          <div class="transcript-box" id="transcriptBox">
+            <div class="msg msg-sys">Selecciona un escenario arriba y presiona "Iniciar Llamada Demo" para escuchar el flujo en vivo.</div>
+          </div>
+
+          <div class="custom-reply-row">
+            <input type="text" id="customCallerInput" placeholder="Prueba escribir como cliente (ej. Where is order #4821?)..." onkeydown="if(event.key==='Enter')sendCustomTurn()" />
+            <button class="btn btn-primary" style="padding:8px 12px;" onclick="sendCustomTurn()">Enviar</button>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-accent w-full" id="btnStartCall" onclick="startSimulatedCall()">📞 Iniciar Llamada Demo</button>
+            <button class="btn btn-danger" id="btnEndCall" style="display:none;" onclick="stopSimulatedCall()">Colgar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROI Calculator -->
+      <div class="card section-gap">
+        <h2>📊 Missed-Call & Support Cost Calculator</h2>
+        <p style="font-size:0.84rem; color:var(--text-muted);">Ajusta el volumen de llamadas del negocio para estimar ingresos recuperados frente a un agente tradicional en EE. UU.</p>
+
+        <div class="roi-grid">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Inbound Calls / Week</span>
+                <strong id="lblCalls">65 calls</strong>
+              </div>
+              <input type="range" id="rngCalls" min="15" max="300" step="5" value="65" oninput="calcROI()" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Unanswered / Voicemail Rate</span>
+                <strong id="lblMissed">30%</strong>
+              </div>
+              <input type="range" id="rngMissed" min="10" max="70" step="5" value="30" oninput="calcROI()" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Avg. Order / Ticket Value (USD)</span>
+                <strong id="lblAov">$140 USD</strong>
+              </div>
+              <input type="range" id="rngAov" min="45" max="650" step="5" value="140" oninput="calcROI()" />
+            </div>
+          </div>
+
+          <div>
+            <div class="roi-results">
+              <div class="stat-box">
+                <small>Est. Revenue at Risk / Mo</small>
+                <strong id="outRisk" style="color:var(--warn)">$3,276</strong>
+              </div>
+              <div class="stat-box">
+                <small>1 Full-Time US Agent (Est.)</small>
+                <strong>~$3,200/mo</strong>
+              </div>
+              <div class="stat-box stat-highlight">
+                <small>VoxBridge Hybrid Desk</small>
+                <strong>$697/mo</strong>
+              </div>
+              <div class="stat-box stat-highlight">
+                <small>Est. Monthly Savings vs. BPO</small>
+                <strong id="outSavings">$2,503/mo</strong>
+              </div>
+            </div>
+            <p class="note-fine">*Estimaciones ilustrativas calculadas sobre 4.3 semanas/mes asumiendo que ~30% de las llamadas no contestadas representan intención directa de compra o retención. Los resultados reales varían según el giro y ticket promedio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: BILINGUAL OPS CONSOLE (PARTNER IN SPANISH) ==================== -->
+    <section class="view-panel" id="view-ops">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="eyebrow">MODO OPERADOR EN ESPAÑOL — ZERO-HOLD ASYNC DESK</div>
+        <h2>🇪🇸 Consola Operativa Bilingüe (Para tu pareja y para ti)</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted);">
+          Cada vez que la IA detecta un caso fuera de regla o un cliente molesto en EE. UU., no pierde la llamada: registra los datos verificados, traduce todo al español aquí y permite aprobar la solución en un toque para que salga en <strong>inglés nativo impecable</strong> por SMS/Email.
+        </p>
+      </div>
+
+      <div class="kpi-row">
+        <div class="stat-box">
+          <small>Resueltas hoy por IA (Nivel 1)</small>
+          <strong style="color:var(--accent)" id="kpiAi">38 (84%)</strong>
+        </div>
+        <div class="stat-box">
+          <small>Tickets Pendientes en Consola</small>
+          <strong style="color:var(--warn)" id="kpiPending">2</strong>
+        </div>
+        <div class="stat-box">
+          <small>Resueltos por Operador Hoy</small>
+          <strong style="color:var(--primary)" id="kpiResolved">7</strong>
+        </div>
+        <div class="stat-box">
+          <small>Tiempo Promedio Respuesta SMS</small>
+          <strong>11 min</strong>
+        </div>
+      </div>
+
+      <div class="ops-layout">
+        <!-- Ticket Queue -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="font-size:1rem;">📥 Cola de Casos Escalados</h3>
+            <button class="icon-btn" onclick="injectTestTicket()">+ Simular Ticket Nuevo</button>
+          </div>
+          <div id="ticketList"></div>
+        </div>
+
+        <!-- Ticket Detail & 1-Tap Translator Resolver -->
+        <div class="card" id="ticketDetailCard">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PROMPTS & GITHUB / VAPI DEPLOYMENT ==================== -->
+    <section class="view-panel" id="view-setup">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="eyebrow">DESPLIEGUE RÁPIDO DESDE CELULAR O PC</div>
+        <h2>🚀 Cómo subir este archivo a tu GitHub Pages en 60 segundos</h2>
+        <ol style="padding-left:18px; font-size:0.88rem; color:var(--text); display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+          <li>Abre <strong>github.com</strong> en el navegador de tu celular o computadora e inicia sesión en tu cuenta.</li>
+          <li>Crea un repositorio público nuevo (por ejemplo <code>voxbridge-cx</code>) o entra a una carpeta nueva dentro de tu repo actual.</li>
+          <li>Toca <strong>Add file → Upload files</strong>, selecciona este archivo <code>index.html</code> (o los archivos del ZIP) y toca <strong>Commit changes</strong>.</li>
+          <li>Ve a <strong>Settings → Pages → Branch: main → Save</strong>. En un minuto tendrás tu link público en vivo y podrás mandarle demos personalizadas a cualquier dueño agregando <code>?store=NombreDelNegocio</code> al final.</li>
+        </ol>
+      </div>
+
+      <div class="hero-grid">
+        <div class="card">
+          <h3>🇺🇸 Prompt Maestro Bilingüe (Retell AI / Vapi — US E-Commerce & Services)</h3>
+          <p style="font-size:0.8rem; color:var(--text-muted);">Listo para copiar y pegar en Vapi o Retell con protocolo Zero-Hold (sin transferencias fallidas).</p>
+          <pre class="code-block" id="promptUS">Role: You are the 24/7 Bilingual Customer Care Voice Specialist (English & Spanish) for {{store_name}}.
+Voice & Pacing: Warm, calm, natural conversational pacing. Keep responses under 2 short sentences per turn. If the caller speaks Spanish at any point, switch immediately to natural Mexican/neutral Spanish.
+
+Verification Rule: Before disclosing or modifying order details, confirm (1) Full Name and (2) Order Number or Email/ZIP.
+
+Tier-1 Resolution:
+- Order Tracking (WISMO): Share real-time carrier status and ETA clearly.
+- Standard Returns: Confirm 30-day window and text the self-service return portal link via SMS.
+- Appointments / Quotes: Capture service address, issue urgency, and preferred time window.
+
+Zero-Hold Escalation Protocol (Refunds >$75, damaged items, angry callers, policy exceptions):
+Never argue or invent policies. Capture Order #, exact issue, and preferred resolution, then say:
+"I've flagged your order for priority supervisor approval so you don't have to wait on hold. You'll receive a confirmation text message directly to this phone number within 30 minutes. Is this the best number to text you?"</pre>
+          <button class="btn btn-primary w-full" onclick="copyBlock('promptUS')">📋 Copiar System Prompt EE. UU.</button>
+        </div>
+
+        <div class="card">
+          <h3>🇲🇽 Prompt Express Negocios Locales México (Flujo Rápido en MXN)</h3>
+          <p style="font-size:0.8rem; color:var(--text-muted);">Para vender esta misma semana a clínicas dentales, talleres, barberías o agencias en México.</p>
+          <pre class="code-block" id="promptMX">Rol: Eres el Asistente Telefónico de Atención y Citas 24/7 de {{nombre_negocio}}. Hablas español mexicano natural, amable, ágil y profesional. Máximo 2 oraciones cortas por intervención.
+
+Objetivo Principal:
+1. Resolver dudas frecuentes de servicios, horarios, ubicación y precios base.
+2. Agendar citas o levantar pedidos capturando: Nombre completo, Servicio solicitado, Día/Hora preferida y Teléfono de WhatsApp.
+3. Si el cliente pide una cotización especial, garantía o urgencia fuera de catálogo, aplica protocolo sin espera:
+"Ya dejé registrada tu solicitud como urgente con nuestro encargado para que no esperes en la línea. En menos de 20 minutos te escribimos directo a tu WhatsApp con la confirmación. ¿Te contactamos a este mismo número?"</pre>
+          <button class="btn btn-accent w-full" onclick="copyBlock('promptMX')">📋 Copiar System Prompt México</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast">Copiado al portapapeles</div>
+
+  <script>
+    // ==================== STATE & INITIALIZATION ====================
+    let audioEnabled = true;
+    let activeScenario = 1;
+    let callInterval = null;
+    let callSeconds = 0;
+    let simTimeouts = [];
+    let resolvedCount = 7;
+
+    const defaultTickets = [
+      {
+        id: "TK-904",
+        store: "Lone Star Outfitters",
+        customer: "Marcus Vance",
+        phone: "+1 (512) 555-0194",
+        orderId: "#LS-4829",
+        urgency: "URGENTE",
+        status: "PENDIENTE",
+        timeAgo: "Hace 6 min",
+        enSummary: "Customer received boots with a cracked sole ($168 USD). Requested immediate replacement shipped to Austin TX before Friday without waiting for return scan.",
+        esSummary: "El cliente recibió unas botas con la suela rota ($168 USD). Pide envío inmediato de reemplazo a Austin TX antes del viernes sin esperar a que llegue primero la devolución.",
+        selectedActionEn: ""
+      },
+      {
+        id: "TK-903",
+        store: "Lone Star Outfitters",
+        customer: "Elena Rodriguez",
+        phone: "+1 (210) 555-0148",
+        orderId: "#LS-4791",
+        urgency: "MEDIA",
+        status: "PENDIENTE",
+        timeAgo: "Hace 18 min",
+        enSummary: "Caller spoke Spanish. Accidentally entered wrong apartment number (#4B instead of #14B) on order placed 20 minutes ago. Needs address fix before fulfillment.",
+        esSummary: "La clienta habló en español. Puso por error el departamento #4B en vez del #14B en un pedido hecho hace 20 minutos. Pide corregir dirección antes de que salga a paquetería.",
+        selectedActionEn: ""
+      }
+    ];
+
+    let tickets = JSON.parse(localStorage.getItem("vb_tickets_v1") || "null") || defaultTickets;
+    let activeTicketId = tickets[0]?.id || "TK-904";
+
+    function saveTickets() {
+      localStorage.setItem("vb_tickets_v1", JSON.stringify(tickets));
+      updateBadges();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      document.getElementById("btnMute").textContent = audioEnabled ? "🔊 Voz Activa" : "🔇 Silenciado";
+      if (!audioEnabled && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function switchTab(tab) {
+      ["pitch", "ops", "setup"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("active", id === tab);
+        document.getElementById("view-" + id).classList.toggle("active", id === tab);
+      });
+      if (tab === "ops") renderOpsConsole();
+    }
+
+    // ==================== URL & PROSPECT PERSONALIZATION ====================
+    function initFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const st = params.get("store");
+      const ni = params.get("niche");
+      if (st) document.getElementById("inpStore").value = st;
+      if (ni && ["ecommerce", "hvac", "clinica_mx"].includes(ni)) {
+        document.getElementById("selNiche").value = ni;
+      }
+      applyCustomization();
+    }
+
+    function applyCustomization() {
+      const store = document.getElementById("inpStore").value.trim() || "Your Brand";
+      const niche = document.getElementById("selNiche").value;
+      document.querySelectorAll(".dyn-store").forEach(el => {
+        el.textContent = el.classList.contains("care-line") ? store + " Care Line" : store;
+      });
+
+      const eyebrow = document.getElementById("heroEyebrow");
+      const lead = document.getElementById("heroLead");
+
+      if (niche === "hvac") {
+        eyebrow.textContent = "24/7 BILINGUAL DISPATCH & EMERGENCY BOOKING (EN/ES)";
+        lead.textContent = `Never lose a $600+ emergency HVAC or plumbing job to voicemail again. Our bilingual AI dispatcher qualifies ${store} callers on the first ring in English or Spanish, captures the address, and texts your on-call tech immediately.`;
+      } else if (niche === "clinica_mx") {
+        eyebrow.textContent = " RECEPCIONISTA VIRTUAL + CITAS WHATSAPP 24/7";
+        lead.textContent = `Deja de perder pacientes y clientes cuando estás ocupado o fuera de horario. El asistente inteligente de ${store} contesta al primer timbre, resuelve dudas de precios, agenda citas y confirma todo directo por WhatsApp.`;
+      } else {
+        eyebrow.textContent = "24/7 BILINGUAL AI + DEDICATED HUMAN DESK";
+        lead.textContent = `Our hybrid Customer Care engine resolves Tier-1 order tracking, returns, and modifications for ${store} on the first ring. Complex cases trigger our Zero-Hold Desk for fast SMS resolution within 30 minutes.`;
+      }
+    }
+
+    function copyProspectLink() {
+      const store = encodeURIComponent(document.getElementById("inpStore").value.trim() || "Lone Star Outfitters");
+      const niche = encodeURIComponent(document.getElementById("selNiche").value);
+      const base = window.location.origin + window.location.pathname;
+      const url = `${base}?store=${store}&niche=${niche}`;
+      navigator.clipboard?.writeText(url);
+      showToast("🔗 Link personalizado copiado: listo para mandar al dueño");
+    }
+
+    // ==================== LIVE CALL SIMULATOR (WEB AUDIO + TTS) ====================
+    function playPhoneTone(freq1, freq2, durationMs) {
+      if (!audioEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc1.frequency.value = freq1;
+        osc2.frequency.value = freq2;
+        gain.gain.value = 0.06;
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(ctx.destination);
+        osc1.start();
+        osc2.start();
+        setTimeout(() => {
+          osc1.stop();
+          osc2.stop();
+          ctx.close();
+        }, durationMs);
+      } catch (e) {}
+    }
+
+    function speakLine(text, lang, role, onDone) {
+      const wf = document.getElementById("waveform");
+      wf.className = "waveform " + (role === "ai" ? "speaking-ai" : "speaking-user");
+
+      if (!audioEnabled || !("speechSynthesis" in window)) {
+        const est = Math.min(4200, Math.max(1700, text.length * 36));
+        const t = setTimeout(() => {
+          wf.className = "waveform";
+          if (onDone) onDone();
+        }, est);
+        simTimeouts.push(t);
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = 1.03;
+      utter.pitch = role === "ai" ? 1.04 : 0.94;
+      utter.onend = () => {
+        wf.className = "waveform";
+        if (onDone) onDone();
+      };
+      utter.onerror = () => {
+        wf.className = "waveform";
+        if (onDone) onDone();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function selectScenario(num) {
+      activeScenario = num;
+      [1, 2, 3].forEach(i => {
+        document.getElementById("scen-" + i).classList.toggle("selected", i === num);
+      });
+    }
+
+    function appendTranscript(role, label, text) {
+      const box = document.getElementById("transcriptBox");
+      const div = document.createElement("div");
+      div.className = "msg " + (role === "ai" ? "msg-ai" : role === "user" ? "msg-user" : "msg-sys");
+      if (role === "sys") {
+        div.textContent = text;
+      } else {
+        div.innerHTML = `<small>${label}</small>${text}`;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getScenarioScript(store) {
+      if (activeScenario === 1) {
+        return [
+          { role: "ai", lang: "en-US", label: "VoxBridge AI (" + store + ")", text: `Thanks for calling ${store} Customer Care! How can I help you with your order today?` },
+          { role: "user", lang: "en-US", label: "Caller (Customer)", text: "Hi, I'm checking on my order number 4810. My name is David Miller, ZIP code 78701." },
+          { role: "ai", lang: "en-US", label: "VoxBridge AI (" + store + ")", text: "Thanks for verifying that, David. Order 4810 shipped via UPS and is out for delivery today in Austin by 5 PM. I just texted your live tracking link to this number!" },
+          { role: "sys", text: "✅ Llamada resuelta en Nivel 1 por IA (0 seg de espera + SMS de rastreo enviado)." }
+        ];
+      } else if (activeScenario === 2) {
+        return [
+          { role: "ai", lang: "en-US", label: "VoxBridge AI (" + store + ")", text: `Thank you for calling ${store}! How can I help you today?` },
+          { role: "user", lang: "es-MX", label: "Cliente (Bilingüe)", text: "Hola, disculpa, ¿hablas español? Quiero saber si puedo cambiar la talla de mi pedido 5102." },
+          { role: "ai", lang: "es-MX", label: "VoxBridge AI (Español Instantáneo)", text: "¡Claro que sí! Con gusto te atiendo en español. Veo que tu pedido 5102 aún no sale del almacén; ¿a qué talla deseas cambiarlo?" },
+          { role: "user", lang: "es-MX", label: "Cliente (Bilingüe)", text: "Cámbialo a talla Grande por favor, a nombre de Carlos Méndez." },
+          { role: "ai", lang: "es-MX", label: "VoxBridge AI (Español Instantáneo)", text: "Listo Carlos, tu pedido 5102 quedó actualizado a talla Grande sin costo extra y te acabo de enviar la confirmación por mensaje." },
+          { role: "sys", text: "✅ Cambio automático Inglés → Español completado sin intervención humana." }
+        ];
+      } else {
+        return [
+          { role: "ai", lang: "en-US", label: "VoxBridge AI (" + store + ")", text: `Hi, thanks for calling ${store} Support. How can I make your day easier?` },
+          { role: "user", lang: "en-US", label: "Angry Caller (Sarah Jenkins)", text: "Honestly I'm pretty upset. My order 4955 arrived completely shattered and I spent 185 dollars! I need a refund or replacement today." },
+          { role: "ai", lang: "en-US", label: "VoxBridge AI (" + store + ")", text: "I completely understand how frustrating that is, Sarah, and I'm so sorry your order arrived damaged. Since it's a 185-dollar claim, I've flagged order 4955 for priority supervisor approval so you don't sit on hold. You'll get your replacement confirmation via text within 30 minutes." },
+          { role: "sys", text: "🚨 PROTOCOLO ZERO-HOLD ACTIVADO: Ticket traducido al español y enviado en vivo a la Pestaña 2 (Consola Operativa)." }
+        ];
+      }
+    }
+
+    function startSimulatedCall() {
+      stopSimulatedCall(true);
+      const store = document.getElementById("inpStore").value.trim() || "Lone Star Outfitters";
+      const box = document.getElementById("transcriptBox");
+      box.innerHTML = "";
+      appendTranscript("sys", "", "🔔 Marcando a línea inteligente de " + store + "...");
+      playPhoneTone(440, 480, 380);
+
+      document.getElementById("btnStartCall").style.display = "none";
+      document.getElementById("btnEndCall").style.display = "inline-flex";
+
+      callSeconds = 0;
+      document.getElementById("callTimer").textContent = "00:00";
+      callInterval = setInterval(() => {
+        callSeconds++;
+        const m = String(Math.floor(callSeconds / 60)).padStart(2, "0");
+        const s = String(callSeconds % 60).padStart(2, "0");
+        document.getElementById("callTimer").textContent = `${m}:${s}`;
+      }, 1000);
+
+      const script = getScenarioScript(store);
+      let idx = 0;
+
+      function nextStep() {
+        if (idx >= script.length) {
+          clearInterval(callInterval);
+          document.getElementById("callTimer").textContent = "ENDED";
+          document.getElementById("btnStartCall").style.display = "inline-flex";
+          document.getElementById("btnEndCall").style.display = "none";
+          if (activeScenario === 3) {
+            pushLiveEscalatedTicket(store);
+          }
+          return;
+        }
+        const turn = script[idx++];
+        appendTranscript(turn.role, turn.label || "", turn.text);
+        if (turn.role === "sys") {
+          const t = setTimeout(nextStep, 600);
+          simTimeouts.push(t);
+        } else {
+          speakLine(turn.text, turn.lang, turn.role, () => {
+            const t = setTimeout(nextStep, 420);
+            simTimeouts.push(t);
+          });
+        }
+      }
+
+      const startT = setTimeout(nextStep, 650);
+      simTimeouts.push(startT);
+    }
+
+    function stopSimulatedCall(silent) {
+      simTimeouts.forEach(t => clearTimeout(t));
+      simTimeouts = [];
+      if (callInterval) clearInterval(callInterval);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("waveform").className = "waveform";
+      document.getElementById("btnStartCall").style.display = "inline-flex";
+      document.getElementById("btnEndCall").style.display = "none";
+      if (!silent) {
+        document.getElementById("callTimer").textContent = "READY";
+        appendTranscript("sys", "", "📴 Llamada finalizada.");
+      }
+    }
+
+    function sendCustomTurn() {
+      const inp = document.getElementById("customCallerInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = "";
+      const store = document.getElementById("inpStore").value.trim() || "Lone Star Outfitters";
+      appendTranscript("user", "Tú (Probando en vivo)", val);
+
+      const isSpanish = /[áéíóúñ¿¡]|hola|pedido|orden|precio|cita|cambio|reembolso/i.test(val);
+      const needsEscalation = /refund|angry|broken|damaged|manager|human|lawyer|molesto|roto|dañado|reembolso|gerente/i.test(val);
+
+      let reply = "";
+      let lang = isSpanish ? "es-MX" : "en-US";
+
+      if (needsEscalation) {
+        reply = isSpanish
+          ? `Lamento mucho el inconveniente. Ya marqué tu caso como prioridad en ${store} para que no esperes en línea y en menos de 30 minutos recibirás la solución confirmada por mensaje.`
+          : `I completely understand your frustration. I've flagged your case for priority review at ${store} so you don't wait on hold—you'll receive your resolution via text within 30 minutes.`;
+        pushLiveEscalatedTicket(store, val, isSpanish);
+      } else if (isSpanish) {
+        reply = `Con gusto te ayudo en ${store}. Por seguridad, ¿me confirmas tu nombre completo y número de orden o WhatsApp para revisarlo al instante?`;
+      } else {
+        reply = `I'd be happy to check that right away for ${store}. Could you confirm your full name and order number or ZIP code?`;
+      }
+
+      setTimeout(() => {
+        appendTranscript("ai", "VoxBridge AI (" + store + ")", reply);
+        speakLine(reply, lang, "ai");
+      }, 380);
+    }
+
+    function pushLiveEscalatedTicket(store, customText, isEs) {
+      const newId = "TK-" + (905 + tickets.length);
+      const tk = {
+        id: newId,
+        store: store,
+        customer: customText ? "Cliente Demo En Vivo" : "Sarah Jenkins",
+        phone: "+1 (737) 555-0182",
+        orderId: "#LS-4955",
+        urgency: "URGENTE",
+        status: "PENDIENTE",
+        timeAgo: "Justo ahora",
+        enSummary: customText || "Order #4955 ($185 USD) arrived shattered. Caller upset and requested immediate replacement or full refund today.",
+        esSummary: customText
+          ? (isEs ? `Caso capturado en vivo: "${customText}"` : `Traducción automática para operador: El cliente reportó en llamada: "${customText}". Requiere autorización rápida.`)
+          : "El pedido #4955 ($185 USD) llegó roto. La clienta Sarah Jenkins está molesta y solicita reemplazo inmediato o reembolso completo hoy mismo.",
+        selectedActionEn: ""
+      };
+      tickets.unshift(tk);
+      activeTicketId = newId;
+      saveTickets();
+      showToast("🚨 Nuevo ticket traducido enviado a la Pestaña 2 (Consola)");
+    }
+
+    // ==================== ROI CALCULATOR ====================
+    function calcROI() {
+      const callsWeek = Number(document.getElementById("rngCalls").value);
+      const missedPct = Number(document.getElementById("rngMissed").value);
+      const aov = Number(document.getElementById("rngAov").value);
+
+      document.getElementById("lblCalls").textContent = callsWeek + " calls";
+      document.getElementById("lblMissed").textContent = missedPct + "%";
+      document.getElementById("lblAov").textContent = "$" + aov + " USD";
+
+      const missedPerMonth = callsWeek * 4.3 * (missedPct / 100);
+      const buyersLost = missedPerMonth * 0.30;
+      const revRisk = Math.round(buyersLost * aov);
+      const savings = 3200 - 697;
+
+      document.getElementById("outRisk").textContent = "$" + revRisk.toLocaleString("en-US");
+      document.getElementById("outSavings").textContent = "$" + savings.toLocaleString("en-US") + "/mo";
+    }
+
+    // ==================== TAB 2: BILINGUAL OPS CONSOLE ====================
+    function updateBadges() {
+      const pend = tickets.filter(t => t.status === "PENDIENTE").length;
+      document.getElementById("pendingCount").textContent = pend;
+      const kpiP = document.getElementById("kpiPending");
+      const kpiR = document.getElementById("kpiResolved");
+      if (kpiP) kpiP.textContent = pend;
+      if (kpiR) kpiR.textContent = resolvedCount;
+    }
+
+    function renderOpsConsole() {
+      updateBadges();
+      const listEl = document.getElementById("ticketList");
+      listEl.innerHTML = "";
+
+      tickets.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "ticket-item " + (t.id === activeTicketId ? "active" : "");
+        const tagClass = t.status === "RESUELTO" ? "tag-resolved" : (t.urgency === "URGENTE" ? "tag-urgent" : "tag-pending");
+        const tagText = t.status === "RESUELTO" ? "RESUELTO ✓" : t.urgency;
+        div.innerHTML = `
+          <div class="t-top">
+            <strong>${t.id} · ${t.orderId}</strong>
+            <span class="tag ${tagClass}">${tagText}</span>
+          </div>
+          <div style="font-size:0.86rem; font-weight:700;">${t.customer} <span style="font-weight:400; color:var(--text-muted);">(${t.store})</span></div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">🇪🇸 ${t.esSummary.slice(0, 95)}...</div>
+        `;
+        div.onclick = () => {
+          activeTicketId = t.id;
+          renderOpsConsole();
+        };
+        listEl.appendChild(div);
+      });
+
+      renderTicketDetail();
+    }
+
+    function renderTicketDetail() {
+      const detail = document.getElementById("ticketDetailCard");
+      const t = tickets.find(x => x.id === activeTicketId) || tickets[0];
+      if (!t) {
+        detail.innerHTML = "<p>No hay tickets seleccionados.</p>";
+        return;
+      }
+
+      const defaultDraft = t.selectedActionEn || `Hi ${t.customer.split(" ")[0]}, this is the ${t.store} Care Team following up on your call regarding order ${t.orderId}. We have reviewed your request and processed it with priority. Reply here if you need anything else!`;
+
+      detail.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:start; gap:10px; flex-wrap:wrap;">
+          <div>
+            <span class="eyebrow" style="margin-bottom:6px;">${t.id} · ${t.timeAgo}</span>
+            <h3>${t.customer} — Orden ${t.orderId}</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted);">📱 SMS Cliente: ${t.phone} · Tienda: <strong>${t.store}</strong></p>
+          </div>
+          <span class="tag ${t.status === 'RESUELTO' ? 'tag-resolved' : 'tag-urgent'}">${t.status}</span>
+        </div>
+
+        <div class="trans-split">
+          <div class="lang-box" style="border-color: rgba(16,185,129,0.4);">
+            <h4>🇪🇸 Resumen en Español (Para Operador)</h4>
+            <p>${t.esSummary}</p>
+          </div>
+          <div class="lang-box">
+            <h4>🇺🇸 Original English Call Log</h4>
+            <p style="color:var(--text-muted);">${t.enSummary}</p>
+          </div>
+        </div>
+
+        <p style="font-size:0.8rem; font-weight:700; margin-top:8px;">1️⃣ Elige la solución en español (genera la respuesta en inglés nativo automáticamente):</p>
+        <div class="action-grid">
+          <button class="btn btn-ghost" onclick="setResolutionTemplate('replace')">📦 Aprobar Reemplazo Express</button>
+          <button class="btn btn-ghost" onclick="setResolutionTemplate('refund')">💳 Autorizar Reembolso Total</button>
+          <button class="btn btn-ghost" onclick="setResolutionTemplate('address')">📍 Confirmar Cambio Dirección</button>
+          <button class="btn btn-ghost" onclick="setResolutionTemplate('ivan')">📞 Agendar Callback con Iván</button>
+        </div>
+
+        <p style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">2️⃣ Mensaje SMS / Email en Inglés listo para disparar al cliente:</p>
+        <textarea class="out-box" id="outSmsEn">${defaultDraft}</textarea>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-accent" style="flex:1;" onclick="approveAndSendTicket('${t.id}')">✅ Aprobar, Copiar SMS y Marcar Resuelto</button>
+        </div>
+      `;
+    }
+
+    function setResolutionTemplate(type) {
+      const t = tickets.find(x => x.id === activeTicketId);
+      if (!t) return;
+      const first = t.customer.split(" ")[0];
+      let msg = "";
+      if (type === "replace") {
+        msg = `Hi ${first}, this is ${t.store} Supervisor Support! We approved a free priority replacement for your order ${t.orderId}—no need to wait for a return scan. Your new tracking link will hit your phone shortly, plus code CARE15 for 15% off your next order.`;
+      } else if (type === "refund") {
+        msg = `Hi ${first}, ${t.store} Support here. We've issued a full refund to your original payment method for order ${t.orderId}. You'll see it reflected within 3-5 business days. Thank you for your patience!`;
+      } else if (type === "address") {
+        msg = `Hi ${first}! Confirming from ${t.store} that we updated the shipping address on order ${t.orderId} right before fulfillment. You're all set—we'll text your tracking number as soon as it ships!`;
+      } else {
+        msg = `Hi ${first}, our Lead Account Specialist Iván at ${t.store} reviewed your note on order ${t.orderId} and will give you a quick 2-minute call in the next 15 minutes to finalize your solution personally.`;
+      }
+      t.selectedActionEn = msg;
+      document.getElementById("outSmsEn").value = msg;
+    }
+
+    function approveAndSendTicket(id) {
+      const t = tickets.find(x => x.id === id);
+      if (!t) return;
+      const txt = document.getElementById("outSmsEn").value;
+      navigator.clipboard?.writeText(txt);
+      if (t.status !== "RESUELTO") {
+        t.status = "RESUELTO";
+        resolvedCount++;
+      }
+      t.selectedActionEn = txt;
+      saveTickets();
+      renderOpsConsole();
+      showToast("✅ Ticket resuelto y SMS en inglés copiado al portapapeles");
+    }
+
+    function injectTestTicket() {
+      const store = document.getElementById("inpStore").value.trim() || "Lone Star Outfitters";
+      pushLiveEscalatedTicket(store);
+      renderOpsConsole();
+    }
+
+    // ==================== UTILITIES ====================
+    function copyBlock(id) {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard?.writeText(txt);
+      showToast("📋 Prompt copiado al portapapeles");
+    }
+
+    function openPilotModal() {
+      const store = document.getElementById("inpStore").value.trim() || "Lone Star Outfitters";
+      const pitch = `Hi ${store} Team — We set up a custom 24/7 Bilingual AI + Human Customer Care demo for ${store}. Reply "PILOT" to activate your 5-day missed-call test or 14-day full desk pilot.`;
+      navigator.clipboard?.writeText(pitch);
+      showToast("🚀 Mensaje de cierre para " + store + " copiado");
+    }
+
+    // Register offline PWA service worker if hosted over HTTPS (e.g., GitHub Pages)
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    initFromUrl();
+    calcROI();
+    updateBadges();
+  </script>
+</body>
+</html>
